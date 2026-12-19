@@ -94,9 +94,9 @@ window.addEventListener("message", (event) => {
   window.clearTimeout(enquiryTimeout);
   submitButton.disabled = false;
 
-  if (event.data.status === "success") {
+  if (event.data.status === "success" || event.data.status === "duplicate") {
     enquiryForm.reset();
-    enquiryStatus.textContent = "Thank you. Your enquiry has been sent to Bhagwan Motors.";
+    enquiryStatus.textContent = event.data.status === "duplicate" ? "We recently received an enquiry with this phone number. Please call Bhagwan Motors if you need help." : "Thank you. Your enquiry has been sent to Bhagwan Motors.";
   } else {
     enquiryStatus.textContent = "Your enquiry could not be saved. Please call or email Bhagwan Motors.";
   }
