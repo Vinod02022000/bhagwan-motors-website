@@ -2,7 +2,7 @@ const businessDetails = {
   phone: "76129279462",
   email: "vinod.hangarge02@gmail.com",
   address: "Plot No. 42, Near Police Chowki, Bhujbal Vasti, Wakad, Pimpri-Chinchwad, Maharashtra 411057",
-  googleSheetsWebAppUrl: ""
+    googleSheetsWebAppUrl: "https://script.google.com/macros/s/AKfycbylaC47538rX2qernNLAmznlCwOw-KsMP2qc6xrl8m0VXY2XPTPsxw5An7GHyBA_rki/exec"
 };
 
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(businessDetails.address)}`;
