@@ -86,7 +86,7 @@ function cleanField_(value, maxLength) {
 function response_(status) {
   const output = HtmlService.createHtmlOutput(
     '<!doctype html><html><body><script>' +
-      'window.parent.postMessage({type:"bhagwan-enquiry",status:"' + status + '"},"*");' +
+      'window.top.postMessage({type:"bhagwan-enquiry",status:"' + status + '"},"*");' +
       '</script></body></html>'
   );
   return output.setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
