@@ -88,7 +88,8 @@ enquiryForm.addEventListener("submit", (event) => {
 });
 
 window.addEventListener("message", (event) => {
-  if (event.source !== sheetFrame.contentWindow || event.data?.type !== "bhagwan-enquiry") return;
+  const isAppsScriptResponse = event.origin === "https://script.google.com" || event.origin.endsWith(".script.googleusercontent.com");
+    if (!isAppsScriptResponse || event.data?.type !== "bhagwan-enquiry") return;
 
   window.clearTimeout(enquiryTimeout);
   submitButton.disabled = false;
