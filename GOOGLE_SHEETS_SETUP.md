@@ -1,11 +1,7 @@
 # Google Sheets enquiry setup
 
-The website's enquiry form is ready to save enquiries through a Google Apps Script web app. The spreadsheet ID from the link you supplied is configured in the receiver. The form does not send anything to the sheet until you deploy the receiver and connect its URL.
+The website's enquiry form saves submissions through the Bhagwan Motors Google Apps Script web app. The Apps Script is bound to the supplied spreadsheet, which receives rows in an `Enquiries` tab. After a successful save, the web app sends a confirmation to the website so the customer sees a success message.
 
-1. Make sure the Google account that deploys the script has edit access to your Bhagwan Motors sheet.
-2. Open **Extensions → Apps Script** and paste the contents of [`google-sheets/Code.gs`](./google-sheets/Code.gs).
-3. Choose **Deploy → New deployment → Web app**. Set **Execute as** to your account and grant access when Google prompts you. To accept website submissions, set **Who has access** to **Anyone**.
-4. Copy the deployed web-app URL ending in `/exec` into `googleSheetsWebAppUrl` in [`script.js`]. Do not put a Google password, service-account key, or other secret in the website.
-5. Submit a test enquiry and confirm a row appears in the `Enquiries` tab. Keep the sheet private to the garage team.
+The deployed web-app URL is configured in [`script.js`](./script.js). If you update the Apps Script, create a new deployment version and update this URL if Google changes it. Do not put a Google password, service-account key, or other secret in the website.
 
-The public web-app URL can accept submissions from anyone. The receiver validates required fields, limits field lengths, ignores a hidden honeypot field, and briefly suppresses repeat submissions from the same phone number. Review the sheet regularly and redeploy the Apps Script if its code changes.
+The public web-app URL can accept submissions from anyone. The receiver validates required fields, limits field lengths, ignores a hidden honeypot field, and briefly suppresses repeat submissions from the same phone number. Keep the sheet private to the garage team and review submissions regularly.
